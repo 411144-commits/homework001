@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>背單字卡片</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="page-shell">
+    <section class="learning-panel">
+      <h1>英文單字卡片</h1>
+      <div class="card-wrapper">
+        <div class="card" id="wordCard" tabindex="0" aria-label="點擊翻轉單字卡片">
+          <div class="card-face card-front" id="cardFront">English</div>
+          <div class="card-face card-back" id="cardBack">
+            <div class="back-content">
+              <p class="definition" id="wordMeaning">中文</p>
+              <p class="pos" id="wordPOS">詞性</p>
+              <p class="example" id="wordExample">例句</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="nav-controls">
+        <button id="prevBtn" type="button">上一個</button>
+        <span id="wordIndex">1 / 10</span>
+        <button id="nextBtn" type="button">下一個</button>
+      </div>
+      <div class="word-list-shell">
+        <h3>單字列表</h3>
+        <div class="word-list" id="wordList"></div>
+      </div>
+    </section>
+
+    <section class="editor-panel">
+      <h2>新增單字</h2>
+      <form id="addWordForm">
+        <label>
+          英文單字
+          <input type="text" id="inputWord" required />
+        </label>
+        <label>
+          中文解釋
+          <input type="text" id="inputMeaning" required />
+        </label>
+        <label>
+          詞性
+          <input type="text" id="inputPOS" required />
+        </label>
+        <label>
+          例句
+          <input type="text" id="inputExample" required />
+        </label>
+        <button type="submit">新增單字</button>
+      </form>
+      <p class="hint">點擊卡片翻面，再次點擊回到正面。</p>
+    </section>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>

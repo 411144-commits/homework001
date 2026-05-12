@@ -1,0 +1,231 @@
+:root {
+  color-scheme: light;
+  font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+  background: #f3f6ff;
+  color: #1a2138;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.page-shell {
+  width: min(980px, 100%);
+  display: grid;
+  gap: 32px;
+}
+
+.learning-panel,
+.editor-panel {
+  background: #ffffff;
+  border-radius: 24px;
+  box-shadow: 0 22px 60px rgba(34, 63, 145, 0.12);
+  padding: 28px;
+}
+
+h1,
+h2 {
+  margin: 0 0 18px;
+}
+
+.card-wrapper {
+  perspective: 1200px;
+  display: flex;
+  justify-content: center;
+  margin-bottom: 24px;
+}
+
+.card {
+  width: min(360px, 100%);
+  height: 320px;
+  position: relative;
+  cursor: pointer;
+  transform-style: preserve-3d;
+  transition: transform 0.6s ease;
+}
+
+.card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.card-face {
+  position: absolute;
+  inset: 0;
+  border-radius: 24px;
+  backface-visibility: hidden;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.card-front {
+  background: linear-gradient(180deg, #5c82ff 0%, #4a6fe8 100%);
+  color: #fff;
+  font-size: clamp(2rem, 3vw, 3.6rem);
+  font-weight: 700;
+  text-transform: uppercase;
+}
+
+.card-back {
+  background: linear-gradient(180deg, #ffffff 0%, #eef4ff 100%);
+  color: #1a2138;
+  transform: rotateY(180deg);
+}
+
+.back-content {
+  width: 100%;
+  display: grid;
+  gap: 14px;
+  align-items: start;
+}
+
+.definition,
+.pos,
+.example {
+  margin: 0;
+  line-height: 1.6;
+}
+
+.definition {
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.pos {
+  color: #55668f;
+  font-size: 1rem;
+}
+
+.example {
+  border-top: 1px solid #dce3f5;
+  padding-top: 12px;
+  color: #2b3363;
+}
+
+.nav-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-controls button {
+  border: none;
+  background: #5c82ff;
+  color: #fff;
+  padding: 12px 18px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.nav-controls button:hover {
+  transform: translateY(-1px);
+  background: #4668d9;
+}
+
+#wordIndex {
+  font-weight: 600;
+  color: #324166;
+}
+
+.word-list-shell {
+  margin-top: 18px;
+}
+
+.word-list-shell h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: #4e5d83;
+}
+
+.word-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(78px, 1fr));
+  gap: 10px;
+}
+
+.word-chip {
+  background: #f0f4ff;
+  border: 1px solid #dbe2f4;
+  border-radius: 14px;
+  padding: 10px 12px;
+  text-align: center;
+  font-size: 0.94rem;
+  color: #34416b;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.word-chip:hover {
+  background: #e5ecff;
+  transform: translateY(-1px);
+}
+
+.word-chip.is-active {
+  background: #5c82ff;
+  border-color: #4e6eea;
+  color: #ffffff;
+}
+
+.editor-panel form {
+  display: grid;
+  gap: 16px;
+}
+
+.editor-panel label {
+  display: grid;
+  gap: 8px;
+  font-weight: 600;
+  color: #24324a;
+}
+
+.editor-panel input {
+  width: 100%;
+  border: 1px solid #d7dbeb;
+  border-radius: 12px;
+  padding: 12px 14px;
+  font-size: 1rem;
+}
+
+.editor-panel button[type="submit"] {
+  width: fit-content;
+  justify-self: start;
+  border: none;
+  border-radius: 999px;
+  padding: 12px 24px;
+  background: #1f3ed5;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.editor-panel button[type="submit"]:hover {
+  background: #1631b1;
+}
+
+.hint {
+  margin: 0;
+  color: #6b7a99;
+}
+
+@media (max-width: 700px) {
+  .page-shell {
+    padding: 0;
+  }
+
+  .card {
+    width: 100%;
+    height: 280px;
+  }
+}
